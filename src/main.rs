@@ -256,7 +256,7 @@ fn draw_puzzle(puzzle_trail: &[PuzzleCorner]) {
         let (x_px, y_px) = corner.as_px();
         let PuzzleCorner { column, row } = corner;
         draw_text(
-            format!("({i}) {},{}", column, row).as_str(),
+            format!("({i}) {},{}", column, row),
             x_px + 10.,
             y_px - 10.,
             20.,
