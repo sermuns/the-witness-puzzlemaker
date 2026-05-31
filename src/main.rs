@@ -27,7 +27,7 @@ fn window_conf() -> Conf {
 #[macroquad::main(window_conf)]
 async fn main() {
     let mut app = App::new(Puzzle {
-        num_columns: 3,
+        num_columns: 4,
         num_rows: 3,
     });
 

@@ -23,10 +23,7 @@ impl App {
     pub fn draw(&self) {
         let (screen_center_x_px, screen_center_y_px) = (screen_width() / 2., screen_height() / 2.);
 
-        let Self {
-            puzzle,
-            puzzle_trail,
-        } = self;
+        let Self { puzzle_trail, .. } = self;
 
         let (puzzle_left_px, puzzle_top_px) =
             get_puzzle_left_and_top_px(screen_center_x_px, screen_center_y_px);
@@ -47,10 +44,6 @@ impl App {
 
         const GRID_LINE_THICKNESS: f32 = 15.;
         const GRID_LINE_COLOR: Color = Color::from_hex(0x888888);
-        assert_eq!(
-            puzzle.num_columns, puzzle.num_rows,
-            "grid lines drawing is hardcoded for samesized num columns && rows"
-        );
         for i in 0..self.puzzle.num_columns + 1 {
             let x = puzzle_left_px + i as f32 * PUZZLE_WIDTH_PX / self.puzzle.num_columns as f32;
             draw_line(
@@ -61,6 +54,8 @@ impl App {
                 GRID_LINE_THICKNESS,
                 GRID_LINE_COLOR,
             );
+        }
+        for i in 0..self.puzzle.num_rows + 1 {
             let y = puzzle_top_px + i as f32 * PUZZLE_HEIGHT_PX / self.puzzle.num_rows as f32;
             draw_line(
                 puzzle_left_px,
