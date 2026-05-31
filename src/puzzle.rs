@@ -67,8 +67,9 @@ impl PuzzleCorner {
     pub fn straight_trail_to(&self, other: &PuzzleCorner) -> Option<Vec<PuzzleCorner>> {
         match (self.column.cmp(&other.column), self.row.cmp(&other.row)) {
             (Ordering::Equal, Ordering::Greater) => Some(
-                (other.row..=self.row)
+                (other.row..self.row)
                     .map(|row| PuzzleCorner::new(self.column, row))
+                    .rev()
                     .collect(),
             ),
             (Ordering::Equal, Ordering::Less) => Some(
