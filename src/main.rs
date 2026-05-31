@@ -1,6 +1,5 @@
-use std::cmp::Ordering;
-
 use macroquad::{miniquad::window::screen_size, prelude::*};
+use std::cmp::Ordering;
 
 const CURSOR_SIZE: f32 = 15.;
 const CURSOR_COLOR: Color = Color::from_rgba(255, 255, 255, 200);
@@ -74,7 +73,7 @@ impl PuzzleCorner {
         let (mouse_x, mouse_y) = mouse_position();
         let dx = mouse_x - puzzle_corner_x_px;
         let dy = mouse_y - puzzle_corner_y_px;
-        dx * dx + dy * dy <= (1.5 * PUZZLE_START_CIRCLE_SIZE).powi(2)
+        dx * dx + dy * dy <= (2. * PUZZLE_START_CIRCLE_SIZE).powi(2)
     }
 
     pub fn straight_trail_to(&self, other: &PuzzleCorner) -> Option<Vec<PuzzleCorner>> {
@@ -85,7 +84,7 @@ impl PuzzleCorner {
                     .collect(),
             ),
             (Ordering::Equal, Ordering::Less) => Some(
-                (self.row..=other.row)
+                (self.row + 1..=other.row)
                     .map(|row| PuzzleCorner::new(self.column, row))
                     .collect(),
             ),
@@ -95,7 +94,7 @@ impl PuzzleCorner {
                     .collect(),
             ),
             (Ordering::Less, Ordering::Equal) => Some(
-                (self.column..=other.column)
+                (self.column + 1..=other.column)
                     .map(|column| PuzzleCorner::new(column, self.row))
                     .collect(),
             ),
@@ -238,17 +237,9 @@ fn draw_puzzle(puzzle_trail: &[PuzzleCorner]) {
             )
         };
 
-    for (i, [corner1, corner2]) in puzzle_trail.array_windows().enumerate() {
+    for [corner1, corner2] in puzzle_trail.array_windows() {
         let (corner1_x_px, corner1_y_px) = corner1.as_px();
         let (corner2_x_px, corner2_y_px) = corner2.as_px();
-
-        draw_text(
-            format!("({i}) {},{}", corner2.column, corner2.row).as_str(),
-            corner2_x_px + 10.,
-            corner2_y_px - 10.,
-            20.,
-            GRID_LINE_COLOR,
-        );
 
         draw_line(
             corner1_x_px,
@@ -257,6 +248,19 @@ fn draw_puzzle(puzzle_trail: &[PuzzleCorner]) {
             corner2_y_px,
             GRID_LINE_THICKNESS,
             PUZZLE_TRAIL_COLOR,
+        );
+    }
+
+    #[cfg(all(false, debug_assertions))]
+    for (i, corner) in puzzle_trail.iter().enumerate() {
+        let (x_px, y_px) = corner.as_px();
+        let PuzzleCorner { column, row } = corner;
+        draw_text(
+            format!("({i}) {},{}", column, row).as_str(),
+            x_px + 10.,
+            y_px - 10.,
+            20.,
+            GREEN,
         );
     }
 
